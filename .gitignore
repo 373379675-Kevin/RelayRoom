@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+dist/
+*.sqlite*
+*.db*
+*.key
+.env*
+.data/
+.relayroom/
+*.log
+coverage/
