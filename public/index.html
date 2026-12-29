@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f7fb" />
+    <title>RelayRoom · 接力室</title>
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/threads.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div id="workspace">
+      <aside id="sidebar"></aside>
+      <button id="shade" aria-label="收起面板" data-do="collapse"></button>
+      <header id="top"></header>
+      <main>
+        <div id="scene"></div>
+        <div id="chatnav"></div>
+        <div id="chat" tabindex="0" aria-label="项目群聊"></div>
+        <div id="composer">
+          <div id="notice"></div>
+          <div id="editor">
+            <textarea
+              id="entry"
+              rows="2"
+              maxlength="12000"
+              placeholder="给团队发布任务，项目经理会自动分工…"
+              aria-label="群聊消息或项目目标"
+            ></textarea>
+            <div id="tools"></div>
+            <div id="mention" hidden></div>
+          </div>
+        </div>
+      </main>
+      <aside id="inspector"></aside>
+    </div>
+    <dialog id="dialog"></dialog>
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>

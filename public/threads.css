@@ -1,0 +1,554 @@
+/* Direct conversations share the app shell, but have a single owner and their own inbox. */
+.member-tools {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.member-tools > .member {
+  padding-right: 32px;
+}
+.member-tools .private-trigger {
+  position: absolute;
+  right: 5px;
+  min-width: 28px;
+  width: 28px;
+  color: #999eb2;
+}
+.private-trigger svg {
+  width: 15px;
+}
+.private-trigger:hover,
+.member-tools:hover .private-trigger {
+  color: var(--violet);
+  background: #edeafe;
+}
+.nav-row.dm-start,
+.nav-row.dm-demo,
+.nav-row.create {
+  font-size: 13px;
+  min-height: 35px;
+  gap: 9px;
+}
+.nav-row.dm-start {
+  color: #5940cc;
+  font-weight: 550;
+  background: #ece9ff;
+}
+.nav-row.dm-start:hover {
+  background: #e4deff;
+}
+.nav-row.dm-demo {
+  font-size: 12px;
+  color: #666d84;
+  margin-top: 3px;
+}
+.thread-row {
+  padding: 7px 9px;
+  gap: 10px;
+  min-height: 49px;
+  margin-bottom: 4px;
+}
+.thread-row .col b {
+  font-size: 13px;
+  font-weight: 550;
+}
+.thread-row.sel {
+  background: #eae7ff;
+}
+.thread-row.sel b {
+  color: #6148c9;
+}
+.thread-row + .dm-start {
+  margin-top: 8px;
+  background: transparent;
+}
+.thread-row .col small {
+  font-size: 11px;
+}
+.dm-label ~ .side-line {
+  margin: 12px 9px;
+}
+.dm-label ~ .side-title {
+  margin-top: 8px;
+}
+.dm-label ~ .create {
+  margin: 0;
+}
+#sidebar .dm-label {
+  margin-top: 8px;
+}
+#sidebar .dm-label + .dm-start {
+  margin-bottom: 1px;
+}
+.direct #top .dm-heading {
+  line-height: 1.35;
+}
+.dm-heading h1 {
+  font-size: 17px;
+  max-width: 100%;
+}
+.dm-heading > div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  max-width: 100%;
+}
+.dm-heading small {
+  font-size: 12px;
+}
+.dm-heading .dm-state {
+  font-size: 11px;
+  background: none;
+  padding: 0;
+}
+.dm-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #eaf8f4;
+  color: #208763;
+  border-radius: 7px;
+  padding: 3px 8px;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+.dm-state::before {
+  content: '';
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.dm-state.amber {
+  color: #b06828;
+  background: #fff3e6;
+}
+.dm-state.live {
+  color: #654bd5;
+  background: #f2edff;
+}
+.direct #chatnav {
+  min-height: 53px;
+  gap: 9px;
+}
+.private-tag,
+.dm-caption {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--sub);
+}
+.private-tag {
+  font-weight: 600;
+  color: var(--violet);
+}
+.dm-caption {
+  border-left: 1px solid var(--line);
+  padding-left: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.direct #chat {
+  padding-top: 24px;
+}
+.direct #chat article {
+  margin-bottom: 24px;
+}
+.direct .bubble {
+  line-height: 1.82;
+  padding: 12px 16px;
+}
+.direct .mine .bubble {
+  background: #efecff;
+}
+.direct .draft-line .bubble {
+  background: #fffbf5;
+  border: 1px dashed #edd9b7;
+}
+.direct .draft-line .role {
+  background: #fcf1de;
+  color: #ae6120;
+}
+.direct .dm-swap {
+  margin: 12px 0 24px;
+}
+.direct .dm-swap button {
+  color: #6652d6;
+  background: #f0edff;
+  white-space: normal;
+}
+.direct .dm-swap button:hover {
+  background: #e8e2ff;
+}
+#desk {
+  border-radius: 12px;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  display: block;
+}
+.direct #inspector .ins-title {
+  min-height: 26px;
+  margin-bottom: 9px;
+}
+.direct #inspector .sep {
+  margin: 18px 0;
+}
+.desk-name,
+.pass-summary,
+.dm-metrics,
+.dm-target,
+.dm-hold,
+.mini-transfer,
+.pin,
+.member-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.desk-name {
+  margin: 12px 0 4px;
+}
+.desk-name .col {
+  gap: 1px;
+}
+.desk-name b {
+  font-size: 14px;
+}
+.dm-info {
+  font-size: 12px;
+  color: #787d91;
+  line-height: 1.65;
+}
+.targets {
+  padding: 0;
+  margin: 8px -6px 0;
+}
+.dm-target {
+  min-height: 53px;
+  padding: 8px;
+  width: 100%;
+  border-radius: 10px;
+  justify-content: flex-start;
+}
+.dm-target:not(:disabled):hover,
+.dm-target:not(:disabled):focus-visible,
+.dm-metrics:hover,
+.pin:hover {
+  background: #f5f3ff;
+}
+.dm-target:disabled {
+  cursor: not-allowed;
+}
+.dm-target b {
+  font-size: 13px;
+}
+.dm-target small {
+  font-size: 11.5px;
+}
+.dm-target:not(:disabled):hover .pass-label {
+  color: #5330d0;
+  transform: translateX(2px);
+}
+.pass-label,
+.pick-cta {
+  color: var(--violet);
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  gap: 4px;
+  transition: transform 0.18s;
+}
+.backup-tag {
+  font-size: 10px;
+  color: var(--violet);
+  background: var(--pale);
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+.pass-summary {
+  padding: 13px;
+  border: 1px solid #e5e2f4;
+  background: #f8f7fd;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+.dm-metrics {
+  background: #f6f6fb;
+  color: #73778d;
+  gap: 12px;
+  justify-content: flex-start;
+  border-radius: 10px;
+  width: 100%;
+  padding: 12px;
+  font-size: 12px;
+}
+.dm-metrics b {
+  color: #29273c;
+  font-size: 15px;
+}
+.dm-metrics .ic {
+  margin-left: auto;
+}
+.mini-transfer {
+  margin: 13px 0 7px;
+}
+.mini-transfer button {
+  min-width: 0;
+  overflow: hidden;
+}
+.pin {
+  justify-content: flex-start;
+  padding: 10px 4px 8px;
+  font-size: 12px;
+  gap: 7px;
+  color: #6e7187;
+  width: 100%;
+  border-radius: 6px;
+  margin-top: 4px;
+}
+.pin span {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+.pin svg:last-child {
+  margin-left: auto;
+}
+.dm-config {
+  padding: 5px 8px;
+  background: #f4f5fa;
+  max-width: 60%;
+  line-height: 1.5;
+}
+.dm-config span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dm-hold {
+  background: #fff9ef;
+  border: 1px solid #f1dfc1;
+  padding: 12px 14px;
+  border-radius: 13px;
+  justify-content: space-between;
+  flex: 1;
+  gap: 14px;
+}
+.dm-hold > div {
+  flex: 1;
+  min-width: 0;
+}
+.dm-hold b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #99581a;
+  font-size: 13px;
+}
+.dm-hold small {
+  font-size: 12px;
+  color: #916e47;
+  display: block;
+  margin-top: 3px;
+  line-height: 1.5;
+}
+.dm-hold .pass-now {
+  padding: 7px 10px;
+  font-weight: 550;
+  font-size: 13px;
+  gap: 7px;
+}
+#tools .notice-error {
+  color: #a86119;
+  font-size: 12px;
+}
+.dm-welcome {
+  text-align: center;
+  margin: clamp(28px, 9vh, 124px) auto 20px;
+  color: #72778b;
+}
+.dm-welcome canvas {
+  margin: 0 auto 18px;
+  box-shadow: 0 5px 12px #51447214;
+}
+.dm-welcome h3 {
+  font-size: 20px;
+  color: #2b2a3d;
+}
+.dm-welcome p {
+  line-height: 1.85;
+  margin: 8px 0 20px;
+}
+.dm-welcome .flex {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.archive {
+  font-family: inherit;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fafaff;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 16px;
+  color: #414254;
+  line-height: 1.8;
+  font-size: 13px;
+  margin: 10px 0;
+}
+.dm-filter {
+  border: 1px solid #ddddea;
+  border-radius: 9px;
+  padding: 9px 12px;
+  width: 100%;
+  margin: 5px 0 14px;
+}
+#hits small {
+  white-space: pre-wrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+.member-actions {
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+.dm-pick {
+  padding: 12px 7px;
+}
+#dialog .dlg-foot:has([data-do='dm-open']) {
+  flex-wrap: wrap;
+  gap: 7px;
+}
+@media (max-height: 760px) {
+  .direct #inspector {
+    padding-top: 14px;
+  }
+  .direct #inspector .sep {
+    margin: 12px 0;
+  }
+  .direct .dm-target {
+    min-height: 45px;
+    padding: 6px;
+  }
+  .direct #chatnav {
+    min-height: 46px;
+  }
+  #sidebar .dm-label ~ .side-line {
+    margin-block: 9px;
+  }
+  #sidebar .dm-label ~ .side-title {
+    margin-block: 5px;
+  }
+}
+@media (max-width: 1000px) {
+  .dm-caption {
+    font-size: 11px;
+  }
+}
+@media (max-width: 740px) {
+  .direct #top {
+    gap: 5px;
+    padding: 0 9px;
+  }
+  .direct #top > .ava {
+    width: 30px;
+    height: 30px;
+  }
+  .dm-heading h1 {
+    font-size: 14px;
+  }
+  .dm-heading small {
+    font-size: 10px;
+  }
+  .dm-heading .dm-state {
+    display: none;
+  }
+  .direct #top .btn {
+    font-size: 12px;
+    padding: 7px 9px;
+    gap: 3px;
+    min-height: 32px;
+  }
+  .direct #chatnav {
+    gap: 4px;
+    min-height: 46px;
+  }
+  .private-tag {
+    font-size: 11px;
+  }
+  .dm-caption {
+    padding-left: 6px;
+  }
+  .direct #chat {
+    padding-top: 13px;
+  }
+  .direct #chat article {
+    margin-bottom: 15px;
+  }
+  .direct .bubble {
+    padding: 9px 12px;
+    line-height: 1.68;
+  }
+  .direct #notice {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .dm-hold {
+    flex-wrap: wrap;
+    padding: 9px 10px;
+    gap: 6px;
+  }
+  .dm-hold > div {
+    min-width: 160px;
+  }
+  .dm-hold .pass-now {
+    font-size: 12px;
+    min-height: 31px;
+    padding: 6px 8px;
+    max-width: 100%;
+  }
+  .dm-hold .pass-now canvas {
+    height: 20px;
+    width: 20px;
+  }
+  .dm-hold small {
+    font-size: 11px;
+  }
+  .dm-hold b {
+    font-size: 12px;
+  }
+  .dm-welcome p {
+    font-size: 13px;
+  }
+  .dm-welcome .btn {
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+  .dm-config {
+    padding-inline: 9px;
+  }
+  .direct .dm-swap button {
+    flex-wrap: wrap;
+  }
+  .direct .member-tools > .member {
+    padding-right: 42px;
+  }
+}
+@media (max-width: 370px) {
+  .direct #top > .ava,
+  .dm-caption {
+    display: none;
+  }
+  .dm-hold > div {
+    min-width: 130px;
+  }
+  .direct #top .btn .ic {
+    display: none;
+  }
+}
